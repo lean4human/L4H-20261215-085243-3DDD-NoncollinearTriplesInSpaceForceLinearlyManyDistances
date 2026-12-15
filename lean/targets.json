@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-085243-3DDD-NoncollinearTriplesInSpaceForceLinearlyManyDistances",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d663dedf263474f35dd4f46ef98c7199365f4e14686fa8d3036f93dc942086c2",
+      "source": {
+        "revision": "a0c0871c72bc2b637d5df432d72ad755eb927f65",
+        "path": "README.md",
+        "sha256": "61ae06adff42cd9400b2d033275fd11b652be04878138e66a80f5cf5f1e6bf19",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 1, printed page 101, paragraph on three-dimensional space. The question follows Altman’s linear bound for the vertices of convex polyhedra.",
+        "prior_credit": "Erdős posed the question and credited Altman with the linear bound for convex polyhedron vertices and Szemerédi with a linear bound when no four points lie in a plane."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$. Do there exist an absolute constant $c>0$ and an integer $N$ such that every such set with $n\\ge N$ satisfies $D(A)\\ge cn$?",
+          "title": "Erdős’s linear distinct-distance question for three-dimensional point sets",
+          "value": "The asymptotic quantifiers fix the linear bound with one uniform coefficient for all sufficiently large sets having no collinear triple."
+        },
+        "zh": {
+          "statement": "令 $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$。是否存在绝对常数 $c>0$ 和整数 $N$，使得每个满足 $n\\ge N$ 的这类点集都有 $D(A)\\ge cn$？",
+          "title": "埃尔德什关于三维点集不同距离数线性下界的问题",
+          "value": "用统一常数和充分大的点数阈值，精确表述所有无三点共线的三维点集是否满足线性下界。"
+        }
+      }
+    }
+  }
 }
