@@ -1,3 +1,19 @@
+# Erdős’s linear distinct-distance question for three-dimensional point sets
+
+## Original statement
+
+Let $D(A)=|\{\|x-y\|_2:x,y\in A,\ x\ne y\}|$. Do there exist an absolute constant $c>0$ and an integer $N$ such that every such set with $n\ge N$ satisfies $D(A)\ge cn$?
+
+## Source or original work
+
+Paul Erdős, 1975, page 101, the paragraph on the three-dimensional case following equation (7).
+
+## Definitions and assumptions
+
+$A$ is a finite set of distinct points in Euclidean three-space $\mathbb{R}^3$. No three different points of $A$ lie on one line. Write $n=|A|$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
