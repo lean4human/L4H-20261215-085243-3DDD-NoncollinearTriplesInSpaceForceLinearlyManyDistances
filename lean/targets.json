@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d663dedf263474f35dd4f46ef98c7199365f4e14686fa8d3036f93dc942086c2",
-      "source": {
-        "revision": "33702662b88f8f7d250676f6cc9391446068ee76",
-        "path": "README.md",
-        "sha256": "e5fc5de94db43a4acd11427dd16fb22708c1ef4966c77770dad6779b9d5d7006",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 1, printed page 101, paragraph on three-dimensional space. The question follows Altman’s linear bound for the vertices of convex polyhedra.",
-        "prior_credit": "Erdős posed the question and credited Altman with the linear bound for convex polyhedron vertices and Szemerédi with a linear bound when no four points lie in a plane."
-      },
       "reading": {
         "en": {
           "statement": "Let $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$. Do there exist an absolute constant $c>0$ and an integer $N$ such that every such set with $n\\ge N$ satisfies $D(A)\\ge cn$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于三维点集不同距离数线性下界的问题",
           "value": "用统一常数和充分大的点数阈值，精确表述所有无三点共线的三维点集是否满足线性下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N 可提高至至少二，因而只含零个或一个点时空距离像集的取值不影响命题。任意大的共面正多边形均属于量词范围。",
+        "correspondence": {
+          "conclusion": "存在与 A 无关的正实数 c 和点数阈值 N，使所有达到阈值的合格点集的全局距离数至少为 c 乘点数。",
+          "correspondence": "两种语言与 Lean 的维度、三点条件、点数阈值和距离像集一致。缩小正系数并取 N 至少为一，可在原刊严格下界与冻结非严格下界之间转换。",
+          "definitions": "EuclideanSpace ℝ (Fin 3) 使用三维欧氏距离。Finset 表示互异有限点，A.card 给出点数。offDiag 的距离像集给出不同距离。",
+          "hypotheses": "全称遍历 A 内的两两互异三点，并要求其不共线。共面的有限点集也在定义域内。",
+          "reviewer": "site-review-fWX1uVupLiQ-kHTRxPY2Dozsx48aKt5uMoSDc3hHT3A",
+          "scope": "针对 E1082 说明所载的三维独立提问。E1082 的两条平面题和 E1083 的无约束高维最小值问题各有独立目标。",
+          "source_statement": "第 101 页式（7）后的三维段落将“perhaps the same holds”指向上一句的凸多面体顶点全局线性下界。第 99 页定义全局不同距离数。"
+        },
+        "dependencies": "术语取自原刊第 99 页的全局距离数定义。Lean 声明采用 Mathlib 的欧氏距离、共线关系和有限集操作。两项受限下界提供历史背景。",
+        "domains": "环境空间固定为三维实欧氏空间，A 遍历其中一切有限子集。点数和距离数是自然数，在线性不等式中转为实数。",
+        "evidence": {
+          "audit_sha256": "c464f9d83b5c129cef9da3941c4ff72a28dd95aee6fc87252ece1d40f4388a78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e28d1df457314dbc9ad384674ef3718f54f95eea53288be958b31f335f844b9"
+        },
+        "nonvacuity": "平面内任取边数至少为三的正多边形。任一条直线至多与外接圆交于两点，所以存在点数任意大的合格构型。",
+        "preparer": "site-publication-33702662b88f8f7d250676f6cc9391446068ee76",
+        "reviewer": "site-review-fWX1uVupLiQ-kHTRxPY2Dozsx48aKt5uMoSDc3hHT3A",
+        "source_sha256": "e5fc5de94db43a4acd11427dd16fb22708c1ef4966c77770dad6779b9d5d7006",
+        "target_digest": "d663dedf263474f35dd4f46ef98c7199365f4e14686fa8d3036f93dc942086c2"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 1, printed page 101, paragraph on three-dimensional space. The question follows Altman’s linear bound for the vertices of convex polyhedra.",
+        "path": "README.md",
+        "prior_credit": "Erdős posed the question and credited Altman with the linear bound for convex polyhedron vertices and Szemerédi with a linear bound when no four points lie in a plane.",
+        "revision": "33702662b88f8f7d250676f6cc9391446068ee76",
+        "sha256": "e5fc5de94db43a4acd11427dd16fb22708c1ef4966c77770dad6779b9d5d7006"
+      },
+      "state": "ready",
+      "target_digest": "d663dedf263474f35dd4f46ef98c7199365f4e14686fa8d3036f93dc942086c2"
     }
   }
 }

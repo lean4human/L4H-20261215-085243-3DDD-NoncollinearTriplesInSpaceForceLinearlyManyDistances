@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "点数小于三时，三点条件自动满足。统一阈值可以提高到三或更大而保留原渐近问题。",
+      "clause": "point-set",
+      "conclusion": "任一符合三点条件并达到统一阈值的有限集，都进入全局距离数线性下界的断言。",
+      "definitions": "Finset 的元素互异，A.card 是原文的点数。实数域上的 Collinear 用于判定三维欧氏空间中三点是否同线。",
+      "dependencies": "Mathlib 的欧氏仿射结构给出共线语义。第 101 页段末提到的 Szemerédi 方法在三维采用垂直平分面。无四点共面条件把每个平分面内的点数限制为三。",
+      "hypotheses": "三个成员资格和全部三对不等式对应原文所说的三个不同点。要求这些三元组的集合不共线，保留共面构型。",
+      "nonvacuity": "将任意多个不同实参数 t 映到平面点 (t, t², 0)。三个参数严格递增时相邻割线斜率分别为相邻参数之和，二者不同。",
+      "quantifiers": "在同一自然数阈值下全称遍历有限点集。对每个点集，遍历其中每个有序三元组并筛出三点两两互异的情况。",
+      "scope_and_credit": "Erdős 在第 101 页提出三维无三点共线的范围。Szemerédi 的无四点共面结果和 Altman 的凸顶点结果各只覆盖相应构型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "因为同一点对被排除，距离集合只含正值。提高点数阈值可排除空集与单点，整数阈值也可提高为自然数。",
+      "clause": "linear-bound",
+      "conclusion": "实数不等式 c 乘点数不超过全局距离数。若冻结目标成立，取一半系数且要求点数为正便得到原刊的严格下界。",
+      "definitions": "A.offDiag 枚举异点有序对，dist 等于差的欧氏范数。image 合并相同距离，交换端点也只产生一个值。",
+      "dependencies": "两种计数之间只需欧氏距离的对称性和有限像集去重。全局线性问题无需预先采用凸位置或无四点共面的已知下界。",
+      "hypotheses": "下界适用于点数达到阈值且无三点共线的任意三维有限点集。对整个点集的仿射跨度没有附加条件。",
+      "nonvacuity": "单位圆上的 n 个正多边形顶点满足假设，且全局恰有向下取整 n 除以二种距离，对应各不同的最短圆周步数。",
+      "quantifiers": "先存在正实数 c 及自然数 N，再对每个合格 A 断言下界。否证允许见证集随给定的 c 和 N 变化。",
+      "scope_and_credit": "线性阶来自 Erdős 段中所引 Altman 的结果。Bloom 的说明重述三维问题，平面单点反例和 E1083 的格点估计分别处理其他断言。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e28d1df457314dbc9ad384674ef3718f54f95eea53288be958b31f335f844b9",
+  "repository": "lean4human/L4H-20261215-085243-3DDD-NoncollinearTriplesInSpaceForceLinearlyManyDistances",
+  "reviewer_operation": "site-review-fWX1uVupLiQ-kHTRxPY2Dozsx48aKt5uMoSDc3hHT3A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 99 页 §1 定义全局不同距离数，第 101 页式（7）后的完整三维段落交代维度、Altman 的线性下界、无三点共线的追问和无四点共面的受限结果。固定命题的证明给出统一线性下界。其否证则要求对任意正系数和任意阈值找到足够大且全局距离数不足的合格点集。这两种结果分别回答原问的肯定与否定方向。",
+  "source_digest": "e5fc5de94db43a4acd11427dd16fb22708c1ef4966c77770dad6779b9d5d7006",
+  "target_id": "proposition"
+}

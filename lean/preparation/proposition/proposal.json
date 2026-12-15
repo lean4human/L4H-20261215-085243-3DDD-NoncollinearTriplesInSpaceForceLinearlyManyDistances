@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A$ is a finite set of distinct points in Euclidean three-space $\\mathbb{R}^3$. No three different points of $A$ lie on one line. Write $n=|A|$.",
+      "id": "point-set",
+      "lean_fragment": "let Space := EuclideanSpace ℝ (Fin 3)\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,\n    ∀ A : Finset Space, N ≤ A.card →\n      (∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A,\n        x ≠ y → y ≠ z → x ≠ z → ¬ Collinear ℝ ({x, y, z} : Set Space)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$. Do there exist an absolute constant $c>0$ and an integer $N$ such that every such set with $n\\ge N$ satisfies $D(A)\\ge cn$?",
+      "id": "linear-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  let Space := EuclideanSpace ℝ (Fin 3)\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,\n    ∀ A : Finset Space, N ≤ A.card →\n      (∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A,\n        x ≠ y → y ≠ z → x ≠ z → ¬ Collinear ℝ ({x, y, z} : Set Space)) →\n      c * (A.card : ℝ) ≤ ((A.offDiag.image fun p => dist p.1 p.2).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-33702662b88f8f7d250676f6cc9391446068ee76",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes a single positive coefficient and size threshold for all eligible point sets and counts distinct distances across the entire set.",
+      "credit": "Paul Erdős posed the question in 1975. He credits Altman for the convex polyhedron bound and Szemerédi for the argument under the stronger assumption that no four points are coplanar.",
+      "motivation": "Erdős asks whether excluding collinear triples suffices to extend the linear distinct-distance bound for convex polyhedron vertices to arbitrary finite sets in three-space.",
+      "statement": "Let $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$. Do there exist an absolute constant $c>0$ and an integer $N$ such that every such set with $n\\ge N$ satisfies $D(A)\\ge cn$?",
+      "title": "Erdős’s linear distinct-distance question for three-dimensional point sets"
+    },
+    "zh": {
+      "contribution": "形式化用一组统一的正系数与点数阈值，表述所有符合假设的点集是否都有全局不同距离数的线性下界。",
+      "credit": "保罗·埃尔德什于 1975 年提出此问。原刊将凸多面体顶点情形的下界归于 Altman，将无四点共面时的线性下界论证归于 Szemerédi。",
+      "motivation": "埃尔德什从凸多面体顶点的线性距离数下界出发，问只排除三点共线是否足以在任意三维有限点集上得到同阶下界。",
+      "statement": "令 $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$。是否存在绝对常数 $c>0$ 和整数 $N$，使得每个满足 $n\\ge N$ 的这类点集都有 $D(A)\\ge cn$？",
+      "title": "埃尔德什关于三维点集不同距离数线性下界的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-085243-3DDD-NoncollinearTriplesInSpaceForceLinearlyManyDistances",
+  "review_scope": {
+    "boundary_cases": "N 可提高至至少二，因而只含零个或一个点时空距离像集的取值不影响命题。任意大的共面正多边形均属于量词范围。",
+    "correspondence": {
+      "conclusion": "存在与 A 无关的正实数 c 和点数阈值 N，使所有达到阈值的合格点集的全局距离数至少为 c 乘点数。",
+      "correspondence": "两种语言与 Lean 的维度、三点条件、点数阈值和距离像集一致。缩小正系数并取 N 至少为一，可在原刊严格下界与冻结非严格下界之间转换。",
+      "definitions": "EuclideanSpace ℝ (Fin 3) 使用三维欧氏距离。Finset 表示互异有限点，A.card 给出点数。offDiag 的距离像集给出不同距离。",
+      "hypotheses": "全称遍历 A 内的两两互异三点，并要求其不共线。共面的有限点集也在定义域内。",
+      "reviewer": "site-review-fWX1uVupLiQ-kHTRxPY2Dozsx48aKt5uMoSDc3hHT3A",
+      "scope": "针对 E1082 说明所载的三维独立提问。E1082 的两条平面题和 E1083 的无约束高维最小值问题各有独立目标。",
+      "source_statement": "第 101 页式（7）后的三维段落将“perhaps the same holds”指向上一句的凸多面体顶点全局线性下界。第 99 页定义全局不同距离数。"
+    },
+    "dependencies": "术语取自原刊第 99 页的全局距离数定义。Lean 声明采用 Mathlib 的欧氏距离、共线关系和有限集操作。两项受限下界提供历史背景。",
+    "domains": "环境空间固定为三维实欧氏空间，A 遍历其中一切有限子集。点数和距离数是自然数，在线性不等式中转为实数。",
+    "nonvacuity": "平面内任取边数至少为三的正多边形。任一条直线至多与外接圆交于两点，所以存在点数任意大的合格构型。",
+    "preparer": "site-publication-33702662b88f8f7d250676f6cc9391446068ee76",
+    "reviewer": "site-review-fWX1uVupLiQ-kHTRxPY2Dozsx48aKt5uMoSDc3hHT3A",
+    "source_sha256": "e5fc5de94db43a4acd11427dd16fb22708c1ef4966c77770dad6779b9d5d7006",
+    "target_digest": "d663dedf263474f35dd4f46ef98c7199365f4e14686fa8d3036f93dc942086c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 1, printed page 101, paragraph on three-dimensional space. The question follows Altman’s linear bound for the vertices of convex polyhedra.",
+    "path": "README.md",
+    "prior_credit": "Erdős posed the question and credited Altman with the linear bound for convex polyhedron vertices and Szemerédi with a linear bound when no four points lie in a plane.",
+    "revision": "33702662b88f8f7d250676f6cc9391446068ee76",
+    "sha256": "e5fc5de94db43a4acd11427dd16fb22708c1ef4966c77770dad6779b9d5d7006"
+  },
+  "source_digest": "e5fc5de94db43a4acd11427dd16fb22708c1ef4966c77770dad6779b9d5d7006",
+  "sources": {
+    "README.md": {
+      "sha256": "e5fc5de94db43a4acd11427dd16fb22708c1ef4966c77770dad6779b9d5d7006"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Space := EuclideanSpace ℝ (Fin 3)\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,\n    ∀ A : Finset Space, N ≤ A.card →\n      (∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A,\n        x ≠ y → y ≠ z → x ≠ z → ¬ Collinear ℝ ({x, y, z} : Set Space)) →\n      c * (A.card : ℝ) ≤ ((A.offDiag.image fun p => dist p.1 p.2).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "d663dedf263474f35dd4f46ef98c7199365f4e14686fa8d3036f93dc942086c2"
+  },
+  "target_id": "proposition"
+}
